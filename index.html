@@ -1104,7 +1104,74 @@ html[data-skin="plain"] .cmd-kind,html[data-skin="plain"] .cmd-foot{font-family:
 html[data-skin="tactical"] .si-f input,html[data-skin="tactical"] .si-f select,html[data-skin="tactical"] .si-note,
 html[data-skin="tactical"] .map-chip{border-radius:2px}
 html[data-skin="tactical"] .map-dot{border-radius:1px}
-@media(max-width:760px){.si-form{grid-template-columns:1fr}}
+/* 人才地图 · 图形化（气泡矩阵 / 环形 / 目标刻度 / 关系网络） */
+.mx-wrap{width:100%;overflow-x:auto}
+.mx-svg{display:block;width:100%;min-width:640px;height:auto;font-family:inherit}
+.mx-svg text,.mx-donut text,.mx-net text{font-family:inherit}
+.mx-svg .mx-rule{stroke:var(--line2);stroke-width:1}
+.mx-svg .mx-rowhl{fill:var(--brand-soft)}
+.mx-svg .mx-col{fill:var(--ink2);font-size:11px;text-anchor:middle;cursor:pointer}
+.mx-svg .mx-company{fill:var(--ink);font-size:12px;font-weight:600;cursor:pointer}
+.mx-svg .mx-cnum{fill:var(--ink3);font-size:10.5px;font-variant-numeric:tabular-nums}
+.mx-svg .mx-bubble{cursor:pointer}
+.mx-svg .mx-bubble:hover{opacity:.7}
+.mx-svg .mx-bnum{fill:var(--panel);font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mx-svg .mx-empty{fill:var(--line)}
+.mx-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px;margin-top:12px;font-size:11.5px;color:var(--ink2)}
+.mx-legend i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:-1px}
+.mx-legend .mx-lnote{margin-left:auto;color:var(--ink3);font-size:11px}
+.mx-donutrow{display:flex;align-items:center;gap:18px}
+.mx-donut{flex:0 0 132px;width:132px;height:132px}
+.mx-dl{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.mx-dl-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.mx-dl-row i{width:9px;height:9px;border-radius:2px;flex:0 0 9px}
+.mx-dl-row .n{flex:1;color:var(--ink2)}
+.mx-dl-row .v{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.mx-dl-row .p{width:38px;text-align:right;color:var(--ink3);font-size:11px;font-variant-numeric:tabular-nums}
+.mx-goal-l{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2);margin:11px 0 5px}
+.mx-goal-t{height:9px;border-radius:6px;background:var(--line2);position:relative;overflow:hidden}
+.mx-goal-t .f{height:100%;border-radius:6px}
+.mx-goal-t .mk{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--ink);opacity:.6}
+.mx-line-track{height:10px;background:var(--line2);border-radius:6px;overflow:hidden;flex:1;min-width:70px;position:relative}
+.mx-line-track .f{height:100%;border-radius:6px}
+.mx-line-track .gap{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(90deg,var(--warn-soft) 0 4px,transparent 4px 8px)}
+.mx-net{display:block;width:100%;min-width:560px;height:auto;font-family:inherit}
+.mx-net .edge{fill:none;stroke:var(--line);stroke-width:1.2}
+.mx-net .rn{fill:var(--ink);font-size:11.5px;font-weight:600}
+.mx-net .rn2{fill:var(--ink3);font-size:10px}
+.mx-net .cn{fill:var(--ink2);font-size:10px;text-anchor:middle}
+.mx-net .ci{fill:var(--panel);font-size:10px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.mx-net .hit{cursor:pointer}
+.mx-net .hit:hover circle{stroke:var(--brand);stroke-width:2}
+.mx-refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+/* 组合视图：视图切换 / 优先级象限 / 桑基流向 */
+.mx-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:16px 0}
+.mx-tab{border:0;background:transparent;color:var(--ink2);font-size:13px;padding:9px 16px;cursor:pointer;border-bottom:2px solid transparent;font-family:inherit}
+.mx-tab:hover{color:var(--brand)}
+.mx-tab.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
+.mq-wrap,.mf-wrap{width:100%;overflow-x:auto}
+.mq-svg,.mf-svg{display:block;width:100%;min-width:680px;height:auto;font-family:inherit}
+.mq-svg text,.mf-svg text{font-family:inherit}
+.mq-frame{fill:none;stroke:var(--line);stroke-width:1}
+.mq-split{stroke:var(--line);stroke-width:1;stroke-dasharray:4 5}
+.mq-qn{fill:var(--ink3);font-size:11.5px}
+.mq-ax{fill:var(--ink2);font-size:11.5px}
+.mq-pt{cursor:pointer}
+.mq-pt:hover circle{stroke:var(--ink);stroke-width:2}
+.mq-lb{fill:var(--ink);font-size:11.5px;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.mf-hd{fill:var(--ink2);font-size:11.5px}
+.mf-lb{fill:var(--ink);font-size:11.5px}
+.mf-band{stroke:none}
+.mf-node{cursor:pointer}
+.mf-node:hover{opacity:.65}
+.mx-2col{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start;margin-top:16px}
+.mx-rank{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.mx-rank-row{display:flex;align-items:center;gap:9px;font-size:12.5px;padding:7px 9px;border:1px solid var(--line2);border-radius:var(--radius);cursor:pointer}
+.mx-rank-row:hover{border-color:var(--brand)}
+.mx-rank-row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mx-rank-row .v{color:var(--ink3);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:900px){.mx-2col{grid-template-columns:1fr}}
+@media(max-width:760px){.si-form{grid-template-columns:1fr}.mx-donutrow{flex-direction:column;align-items:flex-start}.mx-legend .mx-lnote{margin-left:0}}
 </style>
 </head>
 <body>
@@ -1342,6 +1409,11 @@ function seed(){
     mk({name:"梁川",title:"运控负责人",company:"众擎机器人",line:"ln4",stage:"offer",source:"内推",score:90,age:31,salary:95,city:"深圳",tags:["运控","负责人","量产"],
       strengths:"运控负责人，团队+场景闭环全有",gaps:"薪资较高，已成单",interest:5,next:"Offer 谈判跟进"}),
   ];
+  // 演示用内推线索链 + 可迁移度配比：让人才地图有真实形状（纯血≤40% / 可迁移≥60%）
+  const REF_MAP={"陈亦舟":"张晗","苏晓彤":"张晗","沈砚":"张晗","梁川":"李维","何嘉禾":"李维","许望舒":"周珩"};
+  const MIG_MAP={"陈亦舟":"纯血","林知远":"纯血","许望舒":"纯血","苏晓彤":"高迁移","何嘉禾":"高迁移","顾言":"高迁移","吴泽宇":"高迁移","周慕白":"中迁移","郑清越":"中迁移","梁川":"中迁移","唐若川":"慎推"};
+  const TIER_MAP={"林知远":"S","梁川":"S","陈亦舟":"A","沈砚":"A","许望舒":"A"};
+  cands.forEach(c=>{if(REF_MAP[c.name])c.referrer=REF_MAP[c.name];if(MIG_MAP[c.name])c.migrateLevel=MIG_MAP[c.name];if(TIER_MAP[c.name])c.assetTier=TIER_MAP[c.name]});
   const channels=[
     {id:uid(),tier:"precise",channel:"论文反查",week:"本周",touch:34,reply:15,deep:8,recommend:4,interview:2},
     {id:uid(),tier:"precise",channel:"GitHub",week:"本周",touch:18,reply:9,deep:5,recommend:3,interview:1},
@@ -1894,7 +1966,7 @@ function viewCloud(){
 }
 
 /* ---------- 人才地图：公司 / 可迁移度 / 岗位线覆盖 / 牵线人 ---------- */
-let mapState={open:"",refOpen:""};
+let mapState={tab:"priority",open:"",refOpen:"",flowOpen:""};
 const MIG_COLOR={"纯血":"var(--s4)","高迁移":"var(--s7)","中迁移":"var(--s3)","慎推":"var(--warn)","未评估":"var(--ink3)"};
 function mapMigrateOf(c){return ["纯血","高迁移","中迁移","慎推"].includes(c.migrateLevel)?c.migrateLevel:"未评估";}
 function mapTierColor(t){return {S:"var(--s7)",A:"var(--s3)",B:"var(--s2)",C:"var(--ink3)"}[t]||"var(--ink3)";}
@@ -1911,6 +1983,172 @@ function mapChip(c){
   const mig=mapMigrateOf(c);
   const warn=needsAttention(c)?" ⚠":"";
   return `<button class="map-chip" data-map-cand="${esc(c.id)}" title="${esc(mig)} · ${esc(stageOf(c.stage).label)}${warn?` · ${esc(healthInfo(c).issues.join(" / "))}`:""}"><b>${esc(c.name)}</b> · ${esc(c.title||"—")}${warn}</button>`;
+}
+const MIG_KEYS=["纯血","高迁移","中迁移","慎推","未评估"];
+function mapShort(s,n){s=String(s||"");return s.length>n?s.slice(0,n)+"…":s;}
+function mapCellColor(list){
+  const cnt={};list.forEach(c=>{const k=mapMigrateOf(c);cnt[k]=(cnt[k]||0)+1});
+  return Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||"未评估";
+}
+/* 主图：公司 × 岗位线 气泡矩阵 */
+function mapMatrix(comps,lines){
+  if(!comps.length)return '<div class="tiny">还没有候选人</div>';
+  if(!lines.length)return '<div class="tiny">还没有岗位线，先到「岗位线」建档</div>';
+  const LW=190,CW=132,RH=44,TOP=56,PAD=16;
+  const W=LW+lines.length*CW+PAD,H=TOP+comps.length*RH+12;
+  const cols=lines.map((l,j)=>{
+    const cx=LW+j*CW+CW/2,s=String(l.name||"");
+    const parts=s.indexOf(" · ")>=0?s.split(" · "):[s];
+    const a=mapShort(parts[0],10),b=parts.length>1?mapShort(parts.slice(1).join(" · "),9):"";
+    return `<text class="mx-col" x="${cx}" y="18" data-map-line="${esc(l.id)}" title="筛选：${esc(s)}">${esc(a)}</text>`+
+      (b?`<text class="mx-col" x="${cx}" y="32" data-map-line="${esc(l.id)}" title="筛选：${esc(s)}">${esc(b)}</text>`:"")+
+      (l.target?`<text class="mx-cnum" x="${cx}" y="47" style="text-anchor:middle">目标 ${l.target}</text>`:"");
+  }).join("");
+  const rows=comps.map(([name,list],i)=>{
+    const y=TOP+i*RH,cy=y+RH/2;
+    const hl=mapState.open===name?`<rect class="mx-rowhl" x="0" y="${y+2}" width="${W}" height="${RH-4}" rx="6"></rect>`:"";
+    const label=`<text class="mx-company" x="8" y="${cy-3}" data-map-company="${esc(name)}" title="筛选：${esc(name)}">${esc(mapShort(name,12))}</text>
+      <text class="mx-cnum" x="8" y="${cy+13}">${list.length} 人 · ${list.filter(c=>c.assetTier==="S"||c.assetTier==="A").length} 个 S/A</text>`;
+    const cells=lines.map((l,j)=>{
+      const cx=LW+j*CW+CW/2,sub=list.filter(c=>c.line===l.id);
+      if(!sub.length)return `<circle class="mx-empty" cx="${cx}" cy="${cy}" r="2"></circle>`;
+      const col=mapCellColor(sub),r=10+Math.min(12,(sub.length-1)*2.6);
+      return `<g class="mx-bubble" data-map-open="${esc(name)}" data-map-cell="${esc(name)}|${esc(l.id)}"><title>${esc(name)} · ${esc(l.name)} · ${sub.length} 人 · 主要可迁移度：${col}</title><circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="${MIG_COLOR[col]}" fill-opacity=".88"></circle><text class="mx-bnum" x="${cx}" y="${cy}">${sub.length}</text></g>`;
+    }).join("");
+    return `${hl}<line class="mx-rule" x1="0" y1="${y+RH}" x2="${W}" y2="${y+RH}"></line>${label}${cells}`;
+  }).join("");
+  const legend=`<div class="mx-legend">${MIG_KEYS.map(k=>`<span><i style="background:${MIG_COLOR[k]}"></i>${k}</span>`).join("")}<span class="mx-lnote">气泡大小 = 人数 · 颜色 = 该格主要可迁移度 · 点气泡看名单</span></div>`;
+  return `<div class="mx-wrap"><svg class="mx-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMinYMin meet">${cols}${rows}</svg></div>${legend}`;
+}
+/* 可迁移度环形 */
+function mapDonut(groups,total,assessed){
+  const C=2*Math.PI*52;let acc=0;
+  const segs=MIG_KEYS.map(k=>{
+    const n=groups[k].length,len=total?C*n/total:0;
+    const s=`<circle cx="70" cy="70" r="52" fill="none" stroke="${MIG_COLOR[k]}" stroke-width="15" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 70 70)"></circle>`;
+    acc+=len;return s;
+  }).join("");
+  return `<svg class="mx-donut" viewBox="0 0 140 140">${segs}<text x="70" y="68" text-anchor="middle" fill="var(--ink)" font-size="25" font-weight="700">${assessed}</text><text x="70" y="87" text-anchor="middle" fill="var(--ink3)" font-size="10">已评估 · 共 ${total} 人</text></svg>`;
+}
+function mapGoalBar(label,pct,target,op,color){
+  return `<div class="mx-goal-l"><span>${label} <b style="color:${color}">${pct}%</b></span><span class="tiny">目标 ${op} ${target}%</span></div><div class="mx-goal-t"><div class="f" style="width:${Math.min(100,pct)}%;background:${color}"></div><div class="mk" style="left:${target}%"></div></div>`;
+}
+/* 牵线人 → 候选人 关系网络 */
+function mapNetwork(refs,compact){
+  if(!refs.length)return '<div class="tiny">还没有牵线人记录。每聊完一个深度候选人问一句「你们这个方向还有谁比较强」，在 360 档案里记到「推荐人 / 牵线人」。</div>';
+  const rows=refs.slice(0,compact?3:6),RH=compact?54:62,W=690,H=rows.length*RH+12;
+  const body=rows.map((r,i)=>{
+    const y=24+i*RH,list=r.list.slice(0,8);
+    const edges=list.map((c,k)=>{const x=252+k*52;return `<path class="edge" d="M116 ${y} C 180 ${y}, 190 ${y+10}, ${x} ${y+10}"></path>`;}).join("");
+    const nodes=list.map((c,k)=>{
+      const x=252+k*52,cy=y+10,col=MIG_COLOR[mapMigrateOf(c)];
+      return `<g class="hit" data-map-cand="${esc(c.id)}"><title>${esc(c.name)} · ${esc(c.title||"—")} · ${esc(c.company||"—")} · ${mapMigrateOf(c)}</title><circle cx="${x}" cy="${cy}" r="12" fill="${col}" fill-opacity=".88"></circle><text class="ci" x="${x}" y="${cy}">${esc((c.name||"?").slice(0,1))}</text><text class="cn" x="${x}" y="${cy+26}">${esc(mapShort(c.name,3))}</text></g>`;
+    }).join("");
+    const more=r.list.length>8?`<text class="cn" x="${252+8*52}" y="${y+14}" style="text-anchor:start">+${r.list.length-8}</text>`:"";
+    return `${edges}<text class="rn" x="10" y="${y-4}">${esc(mapShort(r.name,8))}</text><text class="rn2" x="10" y="${y+12}">引荐 ${r.list.length} 人</text><circle cx="108" cy="${y}" r="6" fill="var(--brand)"></circle>${nodes}${more}`;
+  }).join("");
+  const btns=compact?"":`<div class="mx-refs">${rows.map(r=>`<button class="btn sm ghost" data-map-ref="${esc(r.name)}">${esc(mapShort(r.name,10))} · ${r.list.length} 人</button>`).join("")}</div>`;
+  const picked=compact?null:refs.find(r=>r.name===mapState.refOpen);
+  const open=picked?`<div class="map-people" style="padding-top:10px">${picked.list.map(mapChip).join("")}</div>`:"";
+  return `<div class="mx-wrap"><svg class="mx-net" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMinYMin meet">${body}</svg></div>${btns}${open}`;
+}
+/* ---------- 组合视图 1：优先级象限（默认主视图） ---------- */
+const MQ_HEAT={longlist:.1,touched:.3,replied:.5,deep:.75,recommend:.85,interview:.9,offer:1};
+const MQ_TIER={S:1,A:.8,B:.45,C:.2};
+function mapPriorityData(cands){
+  return cands.filter(c=>c.stage!=="out").map(c=>{
+    const sal=+c.salary||0;
+    const value=(MQ_TIER[c.assetTier]??.45)*.6+Math.max(0,Math.min(1,(sal-50)/50))*.4;
+    let heat=(MQ_HEAT[c.stage]??.1)*.8+(c.warmth==="热"?.2:c.warmth==="中"?.1:0);
+    if(c.lastContact){const d=Math.round((Date.now()-new Date(c.lastContact).getTime())/86400000);if(d>=14)heat-=.15;}
+    return {c,value:Math.max(0,Math.min(1,value)),heat:Math.max(0,Math.min(1,heat)),
+      r:9+Math.min(6,Math.max(0,(sal-50)/10)),mig:mapMigrateOf(c),ly:0};
+  });
+}
+function mapPrioritySVG(cands){
+  const pts=mapPriorityData(cands);
+  if(!pts.length)return '<div class="tiny">还没有在跟的候选人</div>';
+  const X0=90,X1=850,Y0=48,Y1=400,MX=(X0+X1)/2,MY=(Y0+Y1)/2;
+  const px=p=>X0+32+p.heat*(X1-X0-64),py=p=>Y1-32-p.value*(Y1-Y0-70);
+  const circles=pts.map(q=>({x:px(q),y:py(q),r:q.r}));
+  const placed=[];
+  pts.slice().sort((a,b)=>px(a)-px(b)).forEach(p=>{
+    const x=px(p),cy=py(p);
+    const offs=[p.r+16,-p.r-10,p.r+30,-p.r-23,p.r+44,-p.r-36];
+    let ly=cy+offs[0];
+    for(const o of offs){
+      const y=cy+o;
+      const clashLabel=placed.some(q=>Math.abs(q.x-x)<62&&Math.abs(q.y-y)<16);
+      const clashDot=circles.some(q=>!(q.x===x&&q.y===cy)&&Math.abs(q.x-x)<q.r+24&&Math.abs(q.y-y)<q.r+9);
+      if(!clashLabel&&!clashDot){ly=y;break;}
+    }
+    placed.push({x,y:ly});p.ly=ly;
+  });
+  const main=pts.filter(p=>px(p)>=MX&&py(p)<=MY).length;
+  const grow=pts.filter(p=>px(p)<MX&&py(p)<=MY).length;
+  const qn=[["培育 · 高价值待升温",X0+14,Y0+22,"start",grow],["主攻 · 优先触达",X1-14,Y0+22,"end",main],
+    ["观察",X0+14,Y1-12,"start",0],["走量",X1-14,Y1-12,"end",0]];
+  const qHTML=qn.map(([s,x,y,a,n])=>`<text class="mq-qn" x="${x}" y="${y}" text-anchor="${a}">${s}${n?` · ${n} 人`:""}</text>`).join("");
+  const dots=pts.map(p=>`<g class="mq-pt" data-map-cand="${esc(p.c.id)}"><title>${esc(p.c.name)} · ${esc(p.c.company||"—")} · ${esc(p.c.title||"—")} · ${esc(p.c.assetTier||"B")} 级 · ${+p.c.salary||0}w · ${esc(stageOf(p.c.stage).label)} · ${esc(p.mig)} · 价值 ${Math.round(p.value*100)} / 热度 ${Math.round(p.heat*100)} · 点开 360 档案</title><circle cx="${px(p).toFixed(1)}" cy="${py(p).toFixed(1)}" r="${p.r.toFixed(1)}" fill="${MIG_COLOR[p.mig]}" fill-opacity=".88"></circle></g>`).join("");
+  const labels=pts.map(p=>`<text class="mq-lb" x="${px(p).toFixed(1)}" y="${p.ly.toFixed(1)}">${esc(mapShort(p.c.name,4))}</text>`).join("");
+  return `<div class="mq-wrap"><svg class="mq-svg" viewBox="0 0 900 424" preserveAspectRatio="xMinYMin meet">
+    <text class="mq-ax" x="${X0}" y="26">资产价值 ↑（分层 60% + 薪资 40%）</text>
+    <rect class="mq-frame" x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" rx="8"></rect>
+    <line class="mq-split" x1="${MX}" y1="${Y0}" x2="${MX}" y2="${Y1}"></line>
+    <line class="mq-split" x1="${X0}" y1="${MY}" x2="${X1}" y2="${MY}"></line>
+    ${qHTML}${dots}${labels}
+    <text class="mq-ax" x="${MX}" y="420" text-anchor="middle">关系温度 / 推进热度 →</text>
+  </svg></div>
+  <div class="mx-legend">${MIG_KEYS.map(k=>`<span><i style="background:${MIG_COLOR[k]}"></i>${k}</span>`).join("")}<span class="mx-lnote">气泡 = 薪资 · 排除已淘汰 · 横轴阶段热度 80% + 关系温度 20%（停滞 ≥14 天 −0.15）· 点气泡开 360 档案</span></div>`;
+}
+function mapRankList(cands){
+  const pts=mapPriorityData(cands).filter(p=>p.heat>=.5&&p.value>=.5).sort((a,b)=>(b.value+b.heat)-(a.value+a.heat)).slice(0,8);
+  if(!pts.length)return '<div class="tiny">右上「主攻」象限暂无候选人</div>';
+  return `<div class="mx-rank">${pts.map(p=>`<div class="mx-rank-row" data-map-cand="${esc(p.c.id)}"><span class="n"><b>${esc(p.c.name)}</b> · ${esc(mapShort(p.c.company||"—",8))}</span><span class="pill ${p.mig==="纯血"?"brand":p.mig==="慎推"?"warn":"gray"}">${esc(p.mig)}</span><span class="v">${+p.c.salary||0}w · 热度 ${Math.round(p.heat*100)}</span></div>`).join("")}</div>`;
+}
+/* ---------- 组合视图 2：桑基流向 ---------- */
+const FLOW_TIERS=[
+  {key:"precise",name:"精准命中",goal:70,src:["论文反查","GitHub","实验室直扫","目标公司mapping"],c:"var(--s2)"},
+  {key:"platform",name:"平台捞取",goal:20,src:["LinkedIn","猎聘BOSS","脉脉","BOSS直聘"],c:"var(--s3)"},
+  {key:"circle",name:"圈层渗透",goal:10,src:["内推","垂直社群","线下会议"],c:"var(--s6)"},
+  {key:"other",name:"其他 / 未标注",goal:0,src:[],c:"var(--ink3)"}
+];
+function mapFlowData(cands){
+  const tierOf=s=>FLOW_TIERS.find(t=>t.src.includes(s))||FLOW_TIERS[3];
+  const prioOf=c=>{const l=DB.lines.find(x=>x.id===c.line);return l&&l.priority==="P0"?"P0 岗":"P1 岗 / 未分配"};
+  const A=FLOW_TIERS.map(t=>({key:t.key,name:t.name,goal:t.goal,c:t.c,list:cands.filter(c=>tierOf(c.source||"")===t)})).filter(x=>x.list.length);
+  const B=MIG_KEYS.map(k=>({key:k,name:k,list:cands.filter(c=>mapMigrateOf(c)===k)})).filter(x=>x.list.length);
+  const C=["P0 岗","P1 岗 / 未分配"].map(k=>({key:k,name:k,list:cands.filter(c=>prioOf(c)===k)})).filter(x=>x.list.length);
+  const l1=[],l2=[];
+  A.forEach(a=>B.forEach(b=>{const n=a.list.filter(c=>b.list.indexOf(c)>=0).length;if(n)l1.push({a:a.key,b:b.key,n,c:a.c})}));
+  B.forEach(b=>C.forEach(c=>{const n=b.list.filter(x=>c.list.indexOf(x)>=0).length;if(n)l2.push({a:b.key,b:c.key,n})}));
+  return {A,B,C,l1,l2,total:cands.length};
+}
+function mapFlowSVG(d){
+  if(!d.total)return '<div class="tiny">还没有候选人</div>';
+  const UNIT=Math.min(26,300/d.total),GAP=6,TOP=54,AX=170,BX=450,CX=740,NW=14;
+  const stack=col=>{let y=TOP;return col.map(x=>{const h=x.list.length*UNIT,o=Object.assign({},x,{y,h});y+=h+GAP;return o})};
+  const a=stack(d.A),b=stack(d.B),c=stack(d.C);
+  const base=arr=>{const o={};arr.forEach(x=>o[x.key]=x.y);return o};
+  const oyB=base(b),oyC=base(c);
+  const curA=base(a),curB1=Object.assign({},oyB),curB2=Object.assign({},oyB),curC=Object.assign({},oyC);
+  const band=(x0,x1,y0,y1,h,color)=>`<path class="mf-band" d="M${x0} ${y0.toFixed(1)} C ${((x0+x1)/2).toFixed(1)} ${y0.toFixed(1)}, ${((x0+x1)/2).toFixed(1)} ${y1.toFixed(1)}, ${x1} ${y1.toFixed(1)} L ${x1} ${(y1+h).toFixed(1)} C ${((x0+x1)/2).toFixed(1)} ${(y1+h).toFixed(1)}, ${((x0+x1)/2).toFixed(1)} ${(y0+h).toFixed(1)}, ${x0} ${(y0+h).toFixed(1)} Z" fill="${color}" fill-opacity=".2"></path>`;
+  const b1=d.l1.map(l=>{const h=l.n*UNIT,y0=curA[l.a],y1=curB1[l.b];curA[l.a]+=h;curB1[l.b]+=h;return band(AX+NW,BX,y0,y1,h,l.c)}).join("");
+  const b2=d.l2.map(l=>{const h=l.n*UNIT,y0=curB2[l.a],y1=curC[l.b];curB2[l.a]+=h;curC[l.b]+=h;return band(BX+NW,CX,y0,y1,h,"var(--ink3)")}).join("");
+  const nodes=(arr,x,kind)=>arr.map(o=>`<g class="mf-node" data-map-flow="${kind}" data-map-flow-v="${esc(o.key)}"><title>${esc(o.name)} · ${o.list.length} 人 · 点击查看</title><rect x="${x}" y="${o.y.toFixed(1)}" width="${NW}" height="${o.h.toFixed(1)}" rx="3" fill="${o.c||"var(--ink3)"}"></rect></g>`).join("");
+  const lab=(arr,x,anchor)=>arr.map(o=>`<text class="mf-lb" x="${x}" y="${(o.y+o.h/2+4).toFixed(1)}" text-anchor="${anchor}">${esc(o.name)} ${o.list.length}</text>`).join("");
+  const H=Math.max(a[a.length-1].y+a[a.length-1].h,b[b.length-1].y+b[b.length-1].h,c[c.length-1].y+c[c.length-1].h)+46;
+  return `<div class="mf-wrap"><svg class="mf-svg" viewBox="0 0 900 ${H.toFixed(0)}" preserveAspectRatio="xMinYMin meet">
+    <text class="mf-hd" x="40" y="30">来源渠道</text><text class="mf-hd" x="${BX-24}" y="30">可迁移度</text><text class="mf-hd" x="${CX-24}" y="30">岗位优先级</text>
+    ${b1}${b2}${nodes(a,AX,"tier")}${nodes(b,BX,"mig")}${nodes(c,CX,"prio")}
+    ${lab(a,AX-10,"end")}${lab(b,BX+NW+10,"start")}${lab(c,CX+NW+10,"start")}
+  </svg></div>`;
+}
+function mapFlowNotes(d){
+  const pct=k=>d.total?Math.round((d.A.find(x=>x.key===k)?.list.length||0)/d.total*100):0;
+  const rows=FLOW_TIERS.filter(t=>t.goal).map(t=>{const p=pct(t.key),gap=t.goal-p;
+    return `<div class="ins-line" style="gap:10px"><span class="n" style="width:88px;flex:0 0 88px">${t.name}</span><div class="mx-line-track"><div class="f" style="width:${p}%;background:${t.c}"></div></div><span class="v">${p}% / ${t.goal}%</span>${gap>0?`<span class="pill warn">差 ${gap}pp</span>`:p>t.goal+5?`<span class="pill warn">超配 ${p-t.goal}pp</span>`:'<span class="pill ok">达标</span>'}</div>`}).join("");
+  return `<div class="mx-legend"><span><i style="background:var(--s2)"></i>精准命中</span><span><i style="background:var(--s3)"></i>平台捞取</span><span><i style="background:var(--s6)"></i>圈层渗透</span><span class="mx-lnote">带宽 = 人数 · 点色条下钻 · 渠道精力目标 70 / 20 / 10</span></div>${rows}`;
 }
 function viewMap(){
   const cands=DB.candidates;
@@ -1932,40 +2170,22 @@ function viewMap(){
   ];
   const kpiHTML=kpis.map(k=>`<div class="card kpi"><div class="label"><span class="dot" style="background:${k.c}"></span>${k.l}</div><div class="val">${k.v}</div><div class="foot">${k.f}</div></div>`).join("");
 
-  const rows=comps.map(([name,list])=>{
-    const lines=Array.from(new Set(list.map(c=>{const l=DB.lines.find(x=>x.id===c.line);return l?l.name:"";}).filter(Boolean)));
-    const dots=list.map(c=>`<i class="map-dot" style="background:${mapTierColor(c.assetTier)}" title="${esc(c.name)} · ${esc(c.assetTier||"B")}级"></i>`).join("");
-    const open=mapState.open===name;
-    return `<div class="map-row">
-      <span class="map-name"><a data-map-company="${esc(name)}" title="点击查看这家公司的候选人">${esc(name)}</a></span>
-      <span class="map-count">${list.length} 人</span>
-      <span class="map-dots">${dots}</span>
-      <span class="tiny">${esc(lines.slice(0,2).join(" / ")||"未分配岗位线")}</span>
-      <span style="margin-left:auto">
-        <button class="btn sm ghost" data-map-open="${esc(name)}">${open?"收起":"＋"}</button>
-      </span>
-      ${open?`<div class="map-people">${list.map(mapChip).join("")}</div>`:""}
-    </div>`;
-  }).join("");
-
-  const migBars=["纯血","高迁移","中迁移","慎推","未评估"].map(k=>
-    `<div class="ins-line"><span class="n">${k}</span><div class="ins-track"><div class="ins-fill" style="width:${cands.length?Math.round(groups[k].length/cands.length*100):0}%;background:${MIG_COLOR[k]}"></div></div><span class="v">${groups[k].length} 人</span></div>`).join("");
+  const matrix=mapMatrix(comps,DB.lines);
+  const picked=comps.find(x=>x[0]===mapState.open);
+  const openChips=picked?`<div class="map-people" style="padding-top:12px">${picked[1].map(mapChip).join("")}</div>`:"";
+  const migLegend=`<div class="mx-dl">${MIG_KEYS.map(k=>`<div class="mx-dl-row"><i style="background:${MIG_COLOR[k]}"></i><span class="n">${k}</span><span class="v">${groups[k].length} 人</span><span class="p">${cands.length?Math.round(groups[k].length/cands.length*100):0}%</span></div>`).join("")}</div>`;
+  const goals=mapGoalBar("纯血占比",purePct,40,"≤","var(--s4)")+mapGoalBar("可迁移池",migPct,60,"≥","var(--s3)");
   const lineRows=DB.lines.map(l=>{
     const n=DB.candidates.filter(c=>c.line===l.id&&c.stage!=="out").length;
     const gap=l.target-n;
     const pct=l.target?Math.min(100,Math.round(n/l.target*100)):0;
-    return `<div class="ins-line" style="gap:8px">
-      <button class="btn sm ghost" data-map-line="${esc(l.id)}" style="width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.name)}</button>
-      <div class="ins-track" style="flex:0 0 62px"><div class="ins-fill" style="width:${pct}%;background:${gap>0?"var(--warn)":"var(--ok)"}"></div></div>
-      <span class="v" style="flex:0 0 74px">${n} / ${l.target}</span>
+    return `<div class="ins-line" style="gap:10px">
+      <button class="btn sm ghost" data-map-line="${esc(l.id)}" style="flex:0 0 132px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="筛选：${esc(l.name)}">${esc(mapShort(l.name,9))}</button>
+      <div class="mx-line-track"><div class="f" style="width:${pct}%;background:${gap>0?"var(--warn)":"var(--ok)"}"></div>${gap>0?`<div class="gap" style="width:${100-pct}%"></div>`:""}</div>
+      <span class="v" style="flex:0 0 58px">${n} / ${l.target}</span>
       ${gap>0?`<span class="pill warn">缺 ${gap}</span>`:`<span class="pill ok">达标</span>`}
     </div>`;
   }).join("");
-  const refRows=refs.length?refs.map(r=>`<div class="map-row" style="padding:8px 0">
-      <span class="map-name" style="min-width:0">${esc(r.name)}</span><span class="map-count">${r.list.length} 人</span>
-      <button class="btn sm ghost" data-map-ref="${esc(r.name)}" style="margin-left:auto">${mapState.refOpen===r.name?"收起":"看名单"}</button>
-      ${mapState.refOpen===r.name?`<div class="map-people">${r.list.map(mapChip).join("")}</div>`:""}
-    </div>`).join(""):`<div class="tiny">还没有牵线人记录。每聊完一个深度候选人问一句「你们这个方向还有谁比较强」，在 360 档案里记到「推荐人 / 牵线人」。</div>`;
 
   const notes=[];
   if(groups["未评估"].length)notes.push(`<b>${groups["未评估"].length} 人未评估可迁移度</b>，占比与 40/60 目标对照会失真，建议到 360 档案补「可迁移度」。`);
@@ -1973,30 +2193,59 @@ function viewMap(){
   if(groups["慎推"].length)notes.push(`${groups["慎推"].length} 人标注「慎推」（传统规划控制等易误判类），触达前先核方法切面。`);
   if(!notes.length)notes.push("可迁移度结构在目标区间内，继续保持纯血 ≤40% / 可迁移 ≥60% 的长名单配比。");
 
-  return `<div class="grid kpi-grid" style="grid-template-columns:repeat(5,1fr)">${kpiHTML}</div>
-  <div class="ins-callout" style="margin:16px 0">${notes.join("<br>")}</div>
-  <div class="grid" style="grid-template-columns:1.35fr 1fr;gap:16px;align-items:start">
-    <div class="card pad">
-      <div class="sec-head"><h2>公司矩阵</h2><span class="hint">按建档人数 · 色点为资产分层</span></div>
-      ${rows||'<div class="tiny">还没有候选人</div>'}
+  const tabs=[["priority","优先级 · 该打谁"],["flow","结构流向"],["coverage","公司覆盖 · 下钻"]];
+  const tabHTML=`<div class="mx-tabs">${tabs.map(([k,n])=>`<button class="mx-tab ${mapState.tab===k?"on":""}" data-map-tab="${k}">${n}</button>`).join("")}</div>`;
+  let body="";
+  if(mapState.tab==="flow"){
+    const fd=mapFlowData(cands);
+    const picked=fd.A.concat(fd.B,fd.C).find(x=>x.key===mapState.flowOpen);
+    body=`<div class="card pad">
+      <div class="sec-head"><h2>渠道 → 可迁移度 → 岗位优先级</h2><span class="hint">带宽 = 人数 · 全量 ${fd.total} 人守恒 · 点色条下钻</span></div>
+      ${mapFlowSVG(fd)}${mapFlowNotes(fd)}
+      ${picked?`<div class="divider"></div><div class="tiny" style="margin-bottom:6px">${esc(picked.name)} · ${picked.list.length} 人</div><div class="map-people">${picked.list.map(mapChip).join("")}</div>`:""}
+    </div>`;
+  }else if(mapState.tab==="coverage"){
+    body=`<div class="card pad">
+      <div class="sec-head"><h2>公司矩阵</h2><span class="hint">公司 × 岗位线 · 点公司名筛选、点气泡看名单</span></div>
+      ${matrix}${openChips}
     </div>
-    <div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:16px">
       <div class="card pad">
         <div class="sec-head"><h2>可迁移度结构</h2><span class="hint">口径：360 档案「可迁移度」</span></div>
-        ${migBars}
+        <div class="mx-donutrow">${mapDonut(groups,cands.length,assessed)}${migLegend}</div>
         <div class="divider"></div>
-        <div class="tiny" style="line-height:1.7">已评估 <b>${assessed}</b> 人 · 未评估 <b>${groups["未评估"].length}</b> 人不计入占比分母<br>纯血 <b>${purePct}%</b>（目标 ≤40%） · 高+中迁移 <b>${migPct}%</b>（目标 ≥60%）</div>
+        ${goals}
+        <div class="tiny" style="line-height:1.7;margin-top:10px">已评估 <b>${assessed}</b> 人 · 未评估 <b>${groups["未评估"].length}</b> 人不计入占比分母；环图按全部 ${cands.length} 人显示</div>
       </div>
-      <div class="card pad" style="margin-top:16px">
-        <div class="sec-head"><h2>岗位线覆盖</h2><span class="hint">当前 / 目标 · 点线名筛选</span></div>
+      <div class="card pad">
+        <div class="sec-head"><h2>岗位线覆盖</h2><span class="hint">当前 / 目标 · 斜纹为缺口 · 点线名筛选</span></div>
         ${lineRows||'<div class="tiny">还没有岗位线</div>'}
       </div>
-      <div class="card pad" style="margin-top:16px">
-        <div class="sec-head"><h2>牵线人网络</h2><span class="hint">内推线索链</span></div>
-        ${refRows}
-      </div>
     </div>
-  </div>`;
+    <div class="card pad" style="margin-top:16px">
+      <div class="sec-head"><h2>牵线人网络</h2><span class="hint">内推线索链 · 点圆点开 360 档案</span></div>
+      ${mapNetwork(refs)}
+    </div>`;
+  }else{
+    body=`<div class="card pad">
+      <div class="sec-head"><h2>优先级象限</h2><span class="hint">点气泡开 360 档案 · 右上主攻、左上培育</span></div>
+      ${mapPrioritySVG(cands)}
+    </div>
+    <div class="mx-2col">
+      <div class="card pad">
+        <div class="sec-head"><h2>线索星图</h2><span class="hint">内推链 · 点圆点开 360 档案</span></div>
+        ${mapNetwork(refs,true)}
+        <div class="tiny" style="margin-top:8px;line-height:1.7">${refs.reduce((s,r)=>s+r.list.length,0)} / ${cands.length} 人有牵线人记录。每聊完一个深度候选人记得问一句「你们这个方向还有谁比较强」。</div>
+      </div>
+      <div class="card pad">
+        <div class="sec-head"><h2>本周该打谁</h2><span class="hint">主攻象限 · 按价值 + 热度排序</span></div>
+        ${mapRankList(cands)}
+      </div>
+    </div>`;
+  }
+  return `<div class="grid kpi-grid" style="grid-template-columns:repeat(5,1fr)">${kpiHTML}</div>
+  <div class="ins-callout" style="margin:16px 0">${notes.join("<br>")}</div>
+  ${tabHTML}${body}`;
 }
 
 /* ---------- 数据洞察：漏斗 / 渠道 ROI / 硬约束 / 资产风险 ---------- */
@@ -2939,6 +3188,13 @@ function bindView(){
     });
   }
   if(view==="map"){
+    $$("[data-map-tab]").forEach(b=>b.onclick=()=>{mapState.tab=b.dataset.mapTab;render();});
+    $$("[data-map-flow]").forEach(b=>b.onclick=()=>{
+      const k=b.dataset.mapFlow,v=b.dataset.mapFlowV;
+      if(k==="tier"){view="channels";render();}
+      else if(k==="prio"){view="lines";render();}
+      else{mapState.flowOpen=mapState.flowOpen===v?"":v;render();}
+    });
     $$("[data-map-open]").forEach(b=>b.onclick=()=>{mapState.open=mapState.open===b.dataset.mapOpen?"":b.dataset.mapOpen;render();});
     $$("[data-map-ref]").forEach(b=>b.onclick=()=>{mapState.refOpen=mapState.refOpen===b.dataset.mapRef?"":b.dataset.mapRef;render();});
     $$("[data-map-cand]").forEach(b=>b.onclick=()=>openDrawer(b.dataset.mapCand));
