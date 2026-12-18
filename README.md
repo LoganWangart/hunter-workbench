@@ -25,7 +25,7 @@
 
 ## GitHub 托管
 
-代码与版本历史托管在 GitHub 私有仓库 `LoganWangart/hunter-workbench`，分工如下：
+代码与版本历史托管在 GitHub 仓库 `LoganWangart/hunter-workbench`，分工如下：
 
 | 在哪 | 放什么 |
 |---|---|
@@ -34,7 +34,7 @@
 | 浏览器本地 | 主题偏好、离线缓存 |
 
 - CI（`.github/workflows/ci.yml`）：每次 push 自动从 `index.html` 抽出内联脚本 → `node --check` → 跑 `_ui.js` 全视图/主题/命令面板/体检回归
-- **代码在 GitHub，数据不在**：仓库不含任何候选人简历或真实人才数据，只有前端代码与演示 seed；线上访问仍走上面的链接，云端 SDK 的 endpoint 与 OAuth 回调绑定发布域名，不能直接用 GitHub Pages 顶替
+- **代码在 GitHub，数据不在**：仓库当前为 Public（代码可见），但不含任何候选人简历或真实人才数据，只有前端代码与演示 seed；如需私有可在仓库 Settings 中改可见性。线上访问仍走上面的链接，云端 SDK 的 endpoint 与 OAuth 回调绑定发布域名，不能直接用 GitHub Pages 顶替
 - 本地 `.gitignore` 排除预览副本、测试生成物与本机简历处理脚本
 
 ## 架构
