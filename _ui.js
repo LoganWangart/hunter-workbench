@@ -95,19 +95,53 @@ safe('单份简历',()=>{
   ck('建档后打开档案',document.querySelector('#drawer').innerHTML.length>400);
   DB.candidates.shift();closeDrawer();
 });
-// 人才地图
-safe('人才地图',()=>{
+// 人才地图 · 组合视图
+safe('地图默认优先级视图',()=>{
+  ck('默认优先级 tab',mapState.tab==='priority');
+  var h=viewMap(),n=DB.candidates.filter(c=>c.stage!=='out').length;
+  ck('三个视图 tab',(h.match(/data-map-tab=/g)||[]).length===3);
+  ck('默认渲染优先级象限',h.indexOf('优先级象限')>=0&&h.indexOf('mq-svg')>=0);
+  ck('四象限标签',h.indexOf('主攻 · 优先触达')>=0&&h.indexOf('培育 · 高价值待升温')>=0);
+  ck('象限含全部在跟候选人',(h.match(/class="mq-pt"/g)||[]).length===n);
+  ck('象限口径合法',mapPriorityData(DB.candidates).every(p=>p.value>=0&&p.value<=1&&p.heat>=0&&p.heat<=1&&p.r>=9));
+  ck('排除已淘汰候选人',mapPriorityData(DB.candidates).length===n);
+  ck('主攻清单',h.indexOf('本周该打谁')>=0&&h.indexOf('mx-rank-row')>=0);
+  ck('线索星图缩为卡片',h.indexOf('线索星图')>=0&&h.indexOf('mx-net')>=0);
+  ck('默认不渲染矩阵',h.indexOf('data-map-cell')<0);
+});
+safe('地图结构流向视图',()=>{
+  mapState.tab='flow';
+  var h=viewMap(),d=mapFlowData(DB.candidates);
+  ck('流向渲染桑基',h.indexOf('mf-svg')>=0&&h.indexOf('mf-band')>=0);
+  ck('三层节点齐全',h.indexOf('data-map-flow="tier"')>=0&&h.indexOf('data-map-flow="mig"')>=0&&h.indexOf('data-map-flow="prio"')>=0);
+  ck('渠道三层守恒',d.A.reduce((s,x)=>s+x.list.length,0)===d.total);
+  ck('迁移度分类守恒',d.B.reduce((s,x)=>s+x.list.length,0)===d.total);
+  ck('岗位优先级守恒',d.C.reduce((s,x)=>s+x.list.length,0)===d.total);
+  ck('交叉流守恒',d.l1.reduce((s,x)=>s+x.n,0)===d.total&&d.l2.reduce((s,x)=>s+x.n,0)===d.total);
+  ck('渠道目标对照',h.indexOf('70 / 20 / 10')>=0);
+  mapState.flowOpen=d.B[0].key;
+  ck('点色条下钻名单',viewMap().indexOf('map-people')>=0);
+  mapState.flowOpen='';
+});
+safe('地图公司覆盖视图',()=>{
+  mapState.tab='coverage';
   var h=viewMap();
   ck('地图含公司矩阵',h.indexOf('公司矩阵')>=0);
   ck('地图含可迁移度结构',h.indexOf('可迁移度结构')>=0);
   ck('地图含岗位线覆盖',h.indexOf('岗位线覆盖')>=0);
   ck('地图含牵线人网络',h.indexOf('牵线人网络')>=0);
+  ck('主图为气泡矩阵 SVG',h.indexOf('mx-svg')>=0&&h.indexOf('data-map-cell')>=0);
+  ck('可迁移度环形图',h.indexOf('mx-donut')>=0&&h.indexOf('stroke-dasharray')>=0);
+  ck('目标刻度线',h.indexOf('mx-goal-t')>=0&&h.indexOf('left:40%')>=0&&h.indexOf('left:60%')>=0);
+  ck('岗位线缺口斜纹',h.indexOf('mx-line-track')>=0);
+  ck('牵线人关系网络图',h.indexOf('mx-net')>=0&&h.indexOf('class="edge"')>=0);
+  ck('气泡颜色按主导迁移度',mapCellColor([{migrateLevel:'纯血'},{migrateLevel:'纯血'},{migrateLevel:'高迁移'}])==='纯血');
   ck('迁移度未评估兜底',mapMigrateOf({migrateLevel:''})==='未评估'&&mapMigrateOf({migrateLevel:'高迁移'})==='高迁移');
   var comps=mapCompanies();
   ck('公司聚合按人数降序',comps.length>0&&comps[0][1].length>=comps[comps.length-1][1].length);
   mapState.open=comps[0][0];
-  ck('展开公司见人才 chips',viewMap().indexOf('data-map-cand')>=0);
-  mapState.open='';
+  ck('展开公司见人才 chips',viewMap().indexOf('map-people')>=0&&viewMap().indexOf('mx-rowhl')>=0);
+  mapState.open='';mapState.tab='priority';
 });
 // 数据洞察
 safe('数据洞察',()=>{
@@ -127,7 +161,7 @@ safe('新模块接线',()=>{
   ck('7 人才地图 / 8 数据洞察 / 9 数据管理',VIEWS_BY_KEY['7']==='map'&&VIEWS_BY_KEY['8']==='insights'&&VIEWS_BY_KEY['9']==='data');
   view='insights';render();ck('CMD-08',document.querySelector('#cmdNo').textContent==='08');
   ck('洞察视图已挂载',document.querySelector('#content').innerHTML.indexOf('漏斗对照')>=0);
-  view='map';render();ck('地图视图已挂载',document.querySelector('#content').innerHTML.indexOf('公司矩阵')>=0);
+  view='map';render();ck('地图视图已挂载',document.querySelector('#content').innerHTML.indexOf('优先级象限')>=0);
   ck('命令面板含新模块',paletteData('人才地图').some(x=>x.kind==='模块'&&x.name==='人才地图'));
   var ev={key:'9',target:new El('x'),preventDefault(){}};document._ev.keydown(ev);
   ck('数字键 9 到数据管理',view==='data');
