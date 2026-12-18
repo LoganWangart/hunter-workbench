@@ -1,0 +1,13 @@
+# 预览与测试生成物（不入库、不发布）
+_preview.html
+_check.js
+_core.js
+__pycache__/
+*.pyc
+.DS_Store
+
+# 本地简历处理脚本与整理产物不入库（含个人目录信息）
+import_local_resumes.py
+parse_resumes.py
+_color_patch.py
+_theme_patch.py
