@@ -1068,6 +1068,43 @@ html[data-skin="plain"] ::-webkit-scrollbar-thumb{border-radius:6px}
 html[data-skin="plain"] .cmd-panel{border-color:var(--line);box-shadow:0 20px 60px rgba(0,0,0,.16)}
 html[data-skin="plain"] .cmd-overlay{background:rgba(24,28,30,.4);backdrop-filter:none}
 html[data-skin="plain"] .cmd-kind,html[data-skin="plain"] .cmd-foot{font-family:inherit;letter-spacing:0}
+/* ============================================================
+   单份简历 / 人才地图 / 数据洞察 —— 全部走主题变量
+   ============================================================ */
+/* 长弹窗：内容区滚动，底部操作条始终够得到 */
+.modal{max-height:calc(100vh - 40px);display:flex;flex-direction:column}
+.modal h3,.modal .mf{flex:0 0 auto}
+.modal .mb{overflow-y:auto;flex:1 1 auto;min-height:0}
+.si-form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 12px;margin-top:14px}
+.si-f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.si-f label{font-size:11px;color:var(--ink3)}
+.si-f input,.si-f select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--input);color:var(--ink);font:inherit;font-size:12.5px}
+.si-f.full{grid-column:1/-1}
+.si-note{font-size:11.5px;line-height:1.65;color:var(--ink2);background:var(--panel2);border:1px solid var(--line2);padding:9px 11px;margin-top:12px;border-radius:7px}
+.si-busy{font-size:11.5px;color:var(--brand);margin-top:9px}
+.map-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.map-row:last-child{border-bottom:0}
+.map-name{font-size:13px;font-weight:650;min-width:96px}
+.map-name a{color:inherit;text-decoration:none;border-bottom:1px dashed transparent}
+.map-name a:hover{color:var(--brand);border-bottom-color:var(--brand)}
+.map-row .tiny{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:132px}
+.map-count{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.map-dots{display:flex;gap:3px}
+.map-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.map-people{width:100%;display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 6px}
+.map-chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink2);border-radius:20px;padding:4px 10px;font-size:11.5px;cursor:pointer}
+.map-chip:hover{border-color:var(--brand);color:var(--brand)}
+.map-chip b{color:var(--ink);font-weight:600}
+.ins-track{height:8px;background:var(--line2);border-radius:6px;overflow:hidden;flex:1;min-width:60px}
+.ins-fill{height:100%;border-radius:6px}
+.ins-line{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:12.5px}
+.ins-line .n{width:76px;color:var(--ink2);flex:0 0 76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ins-line .v{width:74px;text-align:right;font-variant-numeric:tabular-nums;flex:0 0 74px}
+.ins-callout{border-left:2px solid var(--brand);background:var(--brand-soft);padding:11px 13px;font-size:12.5px;line-height:1.7;color:var(--ink);border-radius:0 7px 7px 0}
+html[data-skin="tactical"] .si-f input,html[data-skin="tactical"] .si-f select,html[data-skin="tactical"] .si-note,
+html[data-skin="tactical"] .map-chip{border-radius:2px}
+html[data-skin="tactical"] .map-dot{border-radius:1px}
+@media(max-width:760px){.si-form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1110,9 +1147,18 @@ html[data-skin="plain"] .cmd-kind,html[data-skin="plain"] .cmd-foot{font-family:
         <i class="nav-no">06</i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v13H4zM3 4h18v3H3zM9 11h6" stroke-linejoin="round"/></svg>
         <span>结果归档</span><span class="nav-badge" id="badgeArchive">0</span>
       </button>
+      <div class="nav-group">分析 / ANALYSIS</div>
+      <button class="nav-item" data-view="map">
+        <i class="nav-no">07</i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6.8 6.7l4 9.8M17.2 8.2l-4 8M7 6.3l10 .5"/></svg>
+        <span>人才地图</span>
+      </button>
+      <button class="nav-item" data-view="insights">
+        <i class="nav-no">08</i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20V8" stroke-linecap="round"/><path d="M2 20h20"/></svg>
+        <span>数据洞察</span>
+      </button>
       <div class="nav-group">系统 / SYSTEM</div>
       <button class="nav-item" data-view="data">
-        <i class="nav-no">07</i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>
+        <i class="nav-no">09</i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>
         <span>数据管理</span>
       </button>
     </nav>
@@ -1122,7 +1168,7 @@ html[data-skin="plain"] .cmd-kind,html[data-skin="plain"] .cmd-foot{font-family:
         <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>导出备份</span><span class="side-key">E</span>
       </button>
-      <div class="side-hint">KEYS 1-7 切换模块 · N/I/T 指令</div>
+      <div class="side-hint">KEYS 1-9 切换模块 · N/I/T 指令</div>
     </div>
   </aside>
 
@@ -1148,7 +1194,7 @@ html[data-skin="plain"] .cmd-kind,html[data-skin="plain"] .cmd-foot{font-family:
         </div>
         <div class="spacer"></div>
         <div class="cmd-actions">
-          <button class="btn" id="btnImport"><span class="key">I</span>导入文档</button>
+          <button class="btn" id="btnImport"><span class="key">I</span>导入简历</button>
           <button class="btn" id="btnAddTodo"><span class="key">T</span>+ 待办</button>
           <button class="btn primary" id="btnAddCand"><span class="key">N</span>+ 新增候选人</button>
         </div>
@@ -1472,8 +1518,8 @@ let filters={line:"",source:"",q:"",health:false};
 let openId=null;
 let cloudState={dim:"tag",hardOnly:false,top:60}; // dim: tag|company|city|line|source
 let archiveState={tab:"offer",q:""}; // tab: offer|out
-const VIEW_NO={dash:"01",pipeline:"02",lines:"03",channels:"04",cloud:"05",archive:"06",data:"07"};
-const VIEWS_BY_KEY={"1":"dash","2":"pipeline","3":"lines","4":"channels","5":"cloud","6":"archive","7":"data"};
+const VIEW_NO={dash:"01",pipeline:"02",lines:"03",channels:"04",cloud:"05",archive:"06",map:"07",insights:"08",data:"09"};
+const VIEWS_BY_KEY={"1":"dash","2":"pipeline","3":"lines","4":"channels","5":"cloud","6":"archive","7":"map","8":"insights","9":"data"};
 
 const TITLES={
   dash:["总览","你的招聘全局视图"],
@@ -1482,6 +1528,8 @@ const TITLES={
   channels:["渠道效果","三层渠道记账 · 70/20/10 结构复盘"],
   cloud:["人才云图","技能/公司/城市/岗位线 频次聚合 · 点词直达候选人"],
   archive:["结果归档","已 Offer / 已淘汰 集中查看 · 可复活回在跟 · 导出 CSV"],
+  map:["人才地图","公司矩阵 / 可迁移度 / 岗位线覆盖 / 牵线人网络"],
+  insights:["数据洞察","漏斗对照 / 渠道 ROI / 硬约束合规 / 资产风险"],
   data:["数据管理","备份 / 恢复 / 重置本地数据"]
 };
 
@@ -1541,6 +1589,8 @@ function render(){
   else if(view==="channels") c.innerHTML=viewChannels();
   else if(view==="cloud") c.innerHTML=viewCloud();
   else if(view==="archive") c.innerHTML=viewArchive();
+  else if(view==="map") c.innerHTML=viewMap();
+  else if(view==="insights") c.innerHTML=viewInsights();
   else if(view==="data") c.innerHTML=viewData();
   bindView();
 }
@@ -1839,6 +1889,230 @@ function viewCloud(){
         <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.text)}</span>
         <b style="color:var(--brand)">${e.n}</b>
       </div>`).join("")||'<div class="tiny">无数据</div>'}
+    </div>
+  </div>`;
+}
+
+/* ---------- 人才地图：公司 / 可迁移度 / 岗位线覆盖 / 牵线人 ---------- */
+let mapState={open:"",refOpen:""};
+const MIG_COLOR={"纯血":"var(--s4)","高迁移":"var(--s7)","中迁移":"var(--s3)","慎推":"var(--warn)","未评估":"var(--ink3)"};
+function mapMigrateOf(c){return ["纯血","高迁移","中迁移","慎推"].includes(c.migrateLevel)?c.migrateLevel:"未评估";}
+function mapTierColor(t){return {S:"var(--s7)",A:"var(--s3)",B:"var(--s2)",C:"var(--ink3)"}[t]||"var(--ink3)";}
+function mapCompanies(){
+  const m=new Map();
+  DB.candidates.forEach(c=>{
+    const k=(c.company||"").trim()||"未填写公司";
+    if(!m.has(k))m.set(k,[]);
+    m.get(k).push(c);
+  });
+  return Array.from(m.entries()).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
+}
+function mapChip(c){
+  const mig=mapMigrateOf(c);
+  const warn=needsAttention(c)?" ⚠":"";
+  return `<button class="map-chip" data-map-cand="${esc(c.id)}" title="${esc(mig)} · ${esc(stageOf(c.stage).label)}${warn?` · ${esc(healthInfo(c).issues.join(" / "))}`:""}"><b>${esc(c.name)}</b> · ${esc(c.title||"—")}${warn}</button>`;
+}
+function viewMap(){
+  const cands=DB.candidates;
+  const groups={"纯血":[],"高迁移":[],"中迁移":[],"慎推":[],"未评估":[]};
+  cands.forEach(c=>groups[mapMigrateOf(c)].push(c));
+  const assessed=cands.length-groups["未评估"].length;
+  const purePct=assessed?Math.round(groups["纯血"].length/assessed*100):0;
+  const migPct=assessed?Math.round((groups["高迁移"].length+groups["中迁移"].length)/assessed*100):0;
+  const comps=mapCompanies();
+  const refs=Array.from(new Set(cands.map(c=>(c.referrer||"").trim()).filter(Boolean)))
+    .map(r=>({name:r,list:cands.filter(c=>(c.referrer||"").trim()===r)})).sort((a,b)=>b.list.length-a.list.length);
+  const core=cands.filter(c=>c.assetTier==="S"||c.assetTier==="A").length;
+  const kpis=[
+    {l:"覆盖公司",v:comps.length,f:`共 ${cands.length} 位候选人建档`,c:"var(--s2)"},
+    {l:"S / A 核心资产",v:core,f:"需长期关系经营",c:"var(--s7)"},
+    {l:"纯血占比",v:purePct+"%",f:`目标 ≤40% · 已评估 ${assessed} 人`,c:"var(--s4)"},
+    {l:"可迁移池",v:migPct+"%",f:`目标 ≥60% · ${groups["高迁移"].length+groups["中迁移"].length} 人`,c:"var(--s3)"},
+    {l:"牵线人",v:refs.length,f:`覆盖 ${refs.reduce((s,r)=>s+r.list.length,0)} 位候选人`,c:"var(--s6)"}
+  ];
+  const kpiHTML=kpis.map(k=>`<div class="card kpi"><div class="label"><span class="dot" style="background:${k.c}"></span>${k.l}</div><div class="val">${k.v}</div><div class="foot">${k.f}</div></div>`).join("");
+
+  const rows=comps.map(([name,list])=>{
+    const lines=Array.from(new Set(list.map(c=>{const l=DB.lines.find(x=>x.id===c.line);return l?l.name:"";}).filter(Boolean)));
+    const dots=list.map(c=>`<i class="map-dot" style="background:${mapTierColor(c.assetTier)}" title="${esc(c.name)} · ${esc(c.assetTier||"B")}级"></i>`).join("");
+    const open=mapState.open===name;
+    return `<div class="map-row">
+      <span class="map-name"><a data-map-company="${esc(name)}" title="点击查看这家公司的候选人">${esc(name)}</a></span>
+      <span class="map-count">${list.length} 人</span>
+      <span class="map-dots">${dots}</span>
+      <span class="tiny">${esc(lines.slice(0,2).join(" / ")||"未分配岗位线")}</span>
+      <span style="margin-left:auto">
+        <button class="btn sm ghost" data-map-open="${esc(name)}">${open?"收起":"＋"}</button>
+      </span>
+      ${open?`<div class="map-people">${list.map(mapChip).join("")}</div>`:""}
+    </div>`;
+  }).join("");
+
+  const migBars=["纯血","高迁移","中迁移","慎推","未评估"].map(k=>
+    `<div class="ins-line"><span class="n">${k}</span><div class="ins-track"><div class="ins-fill" style="width:${cands.length?Math.round(groups[k].length/cands.length*100):0}%;background:${MIG_COLOR[k]}"></div></div><span class="v">${groups[k].length} 人</span></div>`).join("");
+  const lineRows=DB.lines.map(l=>{
+    const n=DB.candidates.filter(c=>c.line===l.id&&c.stage!=="out").length;
+    const gap=l.target-n;
+    const pct=l.target?Math.min(100,Math.round(n/l.target*100)):0;
+    return `<div class="ins-line" style="gap:8px">
+      <button class="btn sm ghost" data-map-line="${esc(l.id)}" style="width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.name)}</button>
+      <div class="ins-track" style="flex:0 0 62px"><div class="ins-fill" style="width:${pct}%;background:${gap>0?"var(--warn)":"var(--ok)"}"></div></div>
+      <span class="v" style="flex:0 0 74px">${n} / ${l.target}</span>
+      ${gap>0?`<span class="pill warn">缺 ${gap}</span>`:`<span class="pill ok">达标</span>`}
+    </div>`;
+  }).join("");
+  const refRows=refs.length?refs.map(r=>`<div class="map-row" style="padding:8px 0">
+      <span class="map-name" style="min-width:0">${esc(r.name)}</span><span class="map-count">${r.list.length} 人</span>
+      <button class="btn sm ghost" data-map-ref="${esc(r.name)}" style="margin-left:auto">${mapState.refOpen===r.name?"收起":"看名单"}</button>
+      ${mapState.refOpen===r.name?`<div class="map-people">${r.list.map(mapChip).join("")}</div>`:""}
+    </div>`).join(""):`<div class="tiny">还没有牵线人记录。每聊完一个深度候选人问一句「你们这个方向还有谁比较强」，在 360 档案里记到「推荐人 / 牵线人」。</div>`;
+
+  const notes=[];
+  if(groups["未评估"].length)notes.push(`<b>${groups["未评估"].length} 人未评估可迁移度</b>，占比与 40/60 目标对照会失真，建议到 360 档案补「可迁移度」。`);
+  if(assessed&&purePct>40)notes.push(`纯血占比 ${purePct}% 高于 40% 目标，长名单应向可迁移池扩，别只在几家本体公司里打转。`);
+  if(groups["慎推"].length)notes.push(`${groups["慎推"].length} 人标注「慎推」（传统规划控制等易误判类），触达前先核方法切面。`);
+  if(!notes.length)notes.push("可迁移度结构在目标区间内，继续保持纯血 ≤40% / 可迁移 ≥60% 的长名单配比。");
+
+  return `<div class="grid kpi-grid" style="grid-template-columns:repeat(5,1fr)">${kpiHTML}</div>
+  <div class="ins-callout" style="margin:16px 0">${notes.join("<br>")}</div>
+  <div class="grid" style="grid-template-columns:1.35fr 1fr;gap:16px;align-items:start">
+    <div class="card pad">
+      <div class="sec-head"><h2>公司矩阵</h2><span class="hint">按建档人数 · 色点为资产分层</span></div>
+      ${rows||'<div class="tiny">还没有候选人</div>'}
+    </div>
+    <div>
+      <div class="card pad">
+        <div class="sec-head"><h2>可迁移度结构</h2><span class="hint">口径：360 档案「可迁移度」</span></div>
+        ${migBars}
+        <div class="divider"></div>
+        <div class="tiny" style="line-height:1.7">已评估 <b>${assessed}</b> 人 · 未评估 <b>${groups["未评估"].length}</b> 人不计入占比分母<br>纯血 <b>${purePct}%</b>（目标 ≤40%） · 高+中迁移 <b>${migPct}%</b>（目标 ≥60%）</div>
+      </div>
+      <div class="card pad" style="margin-top:16px">
+        <div class="sec-head"><h2>岗位线覆盖</h2><span class="hint">当前 / 目标 · 点线名筛选</span></div>
+        ${lineRows||'<div class="tiny">还没有岗位线</div>'}
+      </div>
+      <div class="card pad" style="margin-top:16px">
+        <div class="sec-head"><h2>牵线人网络</h2><span class="hint">内推线索链</span></div>
+        ${refRows}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- 数据洞察：漏斗 / 渠道 ROI / 硬约束 / 资产风险 ---------- */
+const INS_FUNNEL=STAGES.filter(s=>s.key!=="out");
+function insPct(a,b){return b?Math.round(a/b*100):0;}
+function insightsData(){
+  const order=INS_FUNNEL.map(s=>s.key);
+  const cur=order.map((k,i)=>DB.candidates.filter(c=>order.indexOf(c.stage)>=i&&c.stage!=="out").length);
+  const base=order.map(k=>+(DB.baseline&&DB.baseline[k])||0);
+  const conv=order.slice(0,-1).map((k,i)=>({key:k,next:order[i+1],now:insPct(cur[i+1],cur[i]),std:insPct(base[i+1],base[i])}));
+  const weak=conv.slice().sort((a,b)=>a.now-b.now)[0]||null; // 当前转化率绝对最低的一段
+  const ch=DB.channels.map(c=>({name:c.channel,tier:c.tier,touch:+c.touch||0,reply:+c.reply||0,deep:+c.deep||0,
+    recommend:+c.recommend||0,rr:insPct(c.reply,c.touch),dr:insPct(c.deep,c.reply),
+    cpr:c.recommend?Math.round(c.touch/c.recommend*10)/10:0})).sort((a,b)=>b.rr-a.rr);
+  const act=activeCands();
+  const okAge=act.filter(c=>c.age>0&&c.age<=32).length;
+  const okSal=act.filter(c=>+c.salary>=50).length;
+  const both=act.filter(c=>c.age>0&&c.age<=32&&+c.salary>=50).length;
+  const unknown=act.filter(c=>!c.age||!c.salary).length;
+  const tiers=["S","A","B","C"].map(t=>({t,n:DB.candidates.filter(c=>(c.assetTier||"B")===t).length}));
+  const stale=act.filter(c=>healthInfo(c).stale>=14).length;
+  const attention=act.filter(needsAttention).length;
+  return {order,cur,base,conv,weak,ch,act,okAge,okSal,both,unknown,tiers,stale,attention};
+}
+function viewInsights(){
+  const d=insightsData();
+  const touch=chSum("touch"),reply=chSum("reply");
+  const replyRate=insPct(reply,touch);
+  const kpis=[
+    {l:"有效回复率",v:replyRate+"%",f:`${reply} / ${touch} 次触达`,c:"var(--s7)"},
+    {l:"最低转化环节",v:(d.weak?d.weak.now:0)+"%",f:d.weak?`${esc(stageOf(d.weak.key).label)} → ${esc(stageOf(d.weak.next).label)}`:"暂无数据",c:"var(--warn)"},
+    {l:"硬约束双达标",v:insPct(d.both,d.act.length)+"%",f:`${d.both} 人 · 未知值 ${d.unknown} 人不计入`,c:"var(--s3)"},
+    {l:"需关注",v:d.attention,f:`其中停滞 ≥14 天 ${d.stale} 人`,c:"var(--danger)"},
+    {l:"S / A 资产",v:d.tiers[0].n+d.tiers[1].n,f:`全库 ${DB.candidates.length} 人建档`,c:"var(--s5)"}
+  ];
+  const kpiHTML=kpis.map(k=>`<div class="card kpi"><div class="label"><span class="dot" style="background:${k.c}"></span>${k.l}</div><div class="val">${k.v}</div><div class="foot">${k.f}</div></div>`).join("");
+
+  // 漏斗：累计口径 = 该阶段及之后的人数（看板阶段是"当前所处"，累计后才可与基线漏斗对比）
+  const maxCur=Math.max(1,...d.cur),maxBase=Math.max(1,...d.base);
+  const funnel=INS_FUNNEL.map((s,i)=>{
+    const isWeak=d.weak&&d.weak.key===s.key;
+    const cv=i<d.conv.length?d.conv[i]:null;
+    return `<div style="padding:9px 0;border-bottom:1px solid var(--line2)">
+      <div style="display:flex;align-items:center;gap:9px">
+        <span style="width:78px;font-size:12.5px;flex:0 0 78px">${s.label}</span>
+        <div class="ins-track"><div class="ins-fill" style="width:${Math.round(d.cur[i]/maxCur*100)}%;background:${s.color}"></div></div>
+        <span class="num" style="width:38px;text-align:right;flex:0 0 38px">${d.cur[i]}</span>
+        <span class="tiny" style="width:64px;text-align:right;flex:0 0 64px">基线 ${d.base[i]}</span>
+        <div style="width:54px;height:4px;background:var(--line2);flex:0 0 54px;border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.round(d.base[i]/maxBase*100)}%;background:var(--ink3)"></div></div>
+      </div>
+      ${cv?`<div style="display:flex;gap:8px;margin:6px 0 0 87px;font-size:11px;color:var(--ink3)">
+        转化 <b style="color:${cv.now<cv.std?"var(--danger)":"var(--ok)"}">${cv.now}%</b> · 基线 ${cv.std}%
+        ${isWeak?`<span class="pill warn">最低转化</span>`:""}
+      </div>`:""}
+    </div>`;
+  }).join("");
+
+  const chRows=d.ch.map((c,i)=>`<tr>
+      <td>${esc(c.name)}<span class="tiny" style="margin-left:6px">${esc((TIERS.find(t=>t.key===c.tier)||{}).label||"")}</span></td>
+      <td class="num">${c.touch}</td>
+      <td><div class="bar-cell"><div class="mini-track"><div class="mini-fill" style="width:${Math.min(100,c.rr)}%"></div></div><span class="num">${c.rr}%</span></div></td>
+      <td class="num">${c.dr}%</td>
+      <td class="num">${c.cpr||"—"}</td>
+      <td>${i===0?`<span class="pill ok">最高效</span>`:(i===d.ch.length-1&&d.ch.length>2?`<span class="pill warn">待优化</span>`:"")}</td>
+    </tr>`).join("");
+
+  const hardBars=[
+    {l:"年龄 ≤32",n:d.okAge,c:"var(--s3)"},
+    {l:"薪资 ≥50w",n:d.okSal,c:"var(--s7)"},
+    {l:"双达标",n:d.both,c:"var(--brand)"},
+    {l:"未知值",n:d.unknown,c:"var(--ink3)"}
+  ].map(x=>`<div class="ins-line"><span class="n">${x.l}</span><div class="ins-track"><div class="ins-fill" style="width:${insPct(x.n,d.act.length)}%;background:${x.c}"></div></div><span class="v">${x.n} 人 · ${insPct(x.n,d.act.length)}%</span></div>`).join("");
+  const tierBars=d.tiers.map(x=>`<div class="ins-line"><span class="n">${x.t} 级</span><div class="ins-track"><div class="ins-fill" style="width:${insPct(x.n,DB.candidates.length)}%;background:${mapTierColor(x.t)}"></div></div><span class="v">${x.n} 人</span></div>`).join("");
+
+  const notes=[];
+  if(d.weak){const diff=d.weak.now-d.weak.std;
+    notes.push(`漏斗转化最低的一段是 <b>${stageOf(d.weak.key).label} → ${stageOf(d.weak.next).label}</b>：当前 ${d.weak.now}%，基线 ${d.weak.std}%（${diff>=0?"高于":"低于"}基线 ${Math.abs(diff)} 个百分点）。先修这一段的触达话术与目标名单，比铺更多渠道划算。`);}
+  if(d.ch.length>1)notes.push(`渠道回复率最高 <b>${esc(d.ch[0].name)} ${d.ch[0].rr}%</b>，最低 <b>${esc(d.ch[d.ch.length-1].name)} ${d.ch[d.ch.length-1].rr}%</b>；精力按 70/20/10 向精准层倾斜，别平均分配。`);
+  if(d.unknown)notes.push(`<b>${d.unknown} 人年龄或薪资未知</b>（占 ${insPct(d.unknown,d.act.length)}%），合规率分母按全部在跟人数算，补齐硬证据前不要拿它下判断。`);
+  if(d.attention)notes.push(`<b>${d.attention} 人需关注</b>，其中停滞 ≥14 天 ${d.stale} 人；优先处理停滞，再看硬约束破线。`);
+  if(d.act.length<30)notes.push(`当前样本仅 ${d.act.length} 人在跟，比例只作结构校验，不作为渠道决策依据。`);
+
+  return `<div class="grid kpi-grid" style="grid-template-columns:repeat(5,1fr)">${kpiHTML}</div>
+  <div class="ins-callout" style="margin:16px 0">${notes.map(n=>"· "+n).join("<br>")||"数据不足，先建档与记渠道账。"}</div>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:16px;align-items:start">
+    <div>
+      <div class="card pad">
+        <div class="sec-head"><h2>漏斗对照</h2><span class="hint">累计口径：该阶段及之后的人数</span>
+          <button class="btn sm ghost" data-ins-stage="1" style="margin-left:auto">去看板</button></div>
+        ${funnel}
+        <div class="tiny" style="margin-top:12px;line-height:1.7">实色条 = 当前累计人数；灰色细条 = 基线（${INS_FUNNEL.map(s=>d.base[INS_FUNNEL.indexOf(s)]).join(" → ")}）。看板里是「当前所处阶段」，累计后才可与基线漏斗同口径比。</div>
+      </div>
+      <div class="card pad" style="margin-top:16px">
+        <div class="sec-head"><h2>渠道 ROI</h2><span class="hint">回复率 / 深度转化 / 每次推荐所需触达</span>
+          <button class="btn sm ghost" data-ins-ch="1" style="margin-left:auto">去记账</button></div>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>渠道</th><th>触达</th><th>回复率</th><th>回复→深度</th><th>触达/推荐</th><th></th></tr></thead>
+          <tbody>${chRows||'<tr><td colspan="6" class="tiny">还没有渠道记账</td></tr>'}</tbody>
+        </table></div>
+      </div>
+    </div>
+    <div>
+      <div class="card pad">
+        <div class="sec-head"><h2>硬约束合规</h2><span class="hint">在跟 ${d.act.length} 人 · 未知值不计达标</span></div>
+        ${hardBars}
+        <div class="divider"></div>
+        <div class="tiny" style="line-height:1.7">年龄 ≤32、薪资 ≥50w、地域全国为硬约束；工龄与专业不作为门槛。</div>
+      </div>
+      <div class="card pad" style="margin-top:16px">
+        <div class="sec-head"><h2>资产分层与风险</h2><span class="hint">全库 ${DB.candidates.length} 人</span></div>
+        ${tierBars}
+        <div class="divider"></div>
+        <div class="ins-line"><span class="n">停滞 ≥14 天</span><span class="v">${d.stale} 人</span>
+          <span class="pill ${d.attention?"danger":"ok"}">需关注 ${d.attention}</span></div>
+        <button class="btn sm ghost" data-ins-health="1" style="margin-top:10px">⚠ 只看需关注候选人</button>
+      </div>
     </div>
   </div>`;
 }
@@ -2451,6 +2725,166 @@ function openImportModal(){
   }
 }
 
+/* ---------- 单份简历：一个文件 → 预填 → 一键建档 ---------- */
+let singleState={text:"",source:"",review:null};
+let pdfjsPromise=null;
+function loadPdfJs(){
+  if(pdfjsPromise)return pdfjsPromise;
+  pdfjsPromise=new Promise((resolve,reject)=>{
+    if(typeof window!=="undefined"&&window.pdfjsLib){resolve(window.pdfjsLib);return;}
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.min.js";
+    s.onload=()=>{
+      const L=window.pdfjsLib;
+      if(!L){reject(new Error("PDF 组件加载失败"));return;}
+      L.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.worker.min.js";
+      resolve(L);
+    };
+    s.onerror=()=>reject(new Error("PDF 组件加载失败，检查网络或改用粘贴全文"));
+    (document.head||document.body).appendChild(s);
+  }).catch(e=>{pdfjsPromise=null;throw e;});
+  return pdfjsPromise;
+}
+async function pdfToText(file){
+  const L=await loadPdfJs();
+  const doc=await L.getDocument({data:new Uint8Array(await file.arrayBuffer()),
+    cMapUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/",cMapPacked:true}).promise;
+  const pages=[];
+  const n=Math.min(doc.numPages||1,30);
+  for(let i=1;i<=n;i++){
+    const page=await doc.getPage(i);
+    const tc=await page.getTextContent();
+    let y=null,line=[],lines=[];
+    (tc.items||[]).forEach(it=>{
+      const yy=it.transform&&it.transform[5];
+      if(y===null)y=yy;
+      if(yy!=null&&Math.abs(yy-y)>2){lines.push(line.join(""));line=[];y=yy;}
+      line.push(it.str||"");
+    });
+    if(line.length)lines.push(line.join(""));
+    pages.push(lines.join("\n"));
+  }
+  return pages.join("\n\n");
+}
+async function singleRead(file){
+  const ext=(file.name.split(".").pop()||"").toLowerCase();
+  if(ext==="pdf")return await pdfToText(file);
+  return await fileToText(file);
+}
+function singleForm(r){
+  const lineOpts=`<option value="">未分配</option>`+DB.lines.map(l=>`<option value="${l.id}" ${r.lineGuess===l.id?"selected":""}>${esc(l.name)}</option>`).join("");
+  const srcOpts=["单份导入","论文反查","GitHub","实验室直扫","目标公司mapping","内推","脉脉","猎聘/BOSS","LinkedIn","垂直社群"]
+    .map(s=>`<option value="${s}" ${s===r.sourceGuess?"selected":""}>${s}</option>`).join("");
+  const cityOpts=["全国",...CITIES.filter(c=>c!=="全国")].map(c=>`<option value="${esc(c)}" ${c===r.city?"selected":""}>${esc(c)}</option>`).join("");
+  const f=(id,label,val,type,extra)=>`<div class="si-f"><label>${label}</label><input id="${id}" type="${type||"text"}" value="${esc(val||"")}" ${extra||""}></div>`;
+  return `<div class="divider"></div>
+    <div class="src-tag">✓ 已按规则预填，请核对（抽取仅供初筛，可改）</div>
+    <div class="si-form">
+      ${f("s_name","姓名 *",r.name,"text",'placeholder="必填"')}
+      ${f("s_company","当前公司",r.company)}
+      ${f("s_title","当前职位",r.title)}
+      <div class="si-f"><label>城市</label><select id="s_city">${cityOpts}</select></div>
+      ${f("s_age","年龄",r.age||"","number")}
+      ${f("s_salary","期望薪资 (w)",r.salary||"","number")}
+      ${f("s_phone","手机",r.phone)}
+      ${f("s_email","邮箱",r.email)}
+      <div class="si-f"><label>岗位线</label><select id="s_line">${lineOpts}</select></div>
+      <div class="si-f"><label>来源渠道</label><select id="s_source">${srcOpts}</select></div>
+      <div class="si-f full"><label>技能标签（逗号分隔）</label><input id="s_tags" value="${esc((r.tags||[]).join("，"))}" placeholder="RL，sim2real，四足"></div>
+    </div>
+    <div class="si-note">原文前 1500 字存入档案「优势/备注」，建档后直接打开 360 档案，可继续补 可迁移度、资产分层、动机四象限、话术与硬证据。<b>年龄/薪资留空视为未知</b>，不会显示成 0。</div>`;
+}
+function openSingleImport(){
+  singleState={text:"",source:"",review:null};
+  showModal(`<h3>单份简历 · 快速建档</h3><div class="mb" id="siBody">
+    <div class="steps"><span class="step on">① 传一份 / 粘贴</span><span>·</span><span class="step">② 核对预填</span><span>·</span><span class="step">③ 建档并打开 360 档案</span></div>
+    <div class="dropzone" id="siDrop">
+      <div class="dz-ic">⇪</div>
+      <div class="dz-main">拖入或选择一份简历</div>
+      <div class="dz-sub">支持 .pdf / .docx / .txt / .md · 一次一份，直接建档<br>PDF 首次解析会加载在线组件；抽取乱码时改用粘贴全文</div>
+      <input type="file" id="siFile" accept=".pdf,.docx,.txt,.md" style="display:none">
+    </div>
+    <div style="margin:14px 0 8px;font-size:11.5px;color:var(--ink2);font-weight:600">或粘贴简历全文</div>
+    <textarea class="paste-area" id="siPaste" placeholder="把简历文本整段贴进来，点下方「解析粘贴内容」"></textarea>
+    <div class="bimp-bar"><button class="btn sm" id="siParse">解析粘贴内容</button><span class="tiny">多份简历请走左下角「切换批量导入」</span></div>
+    <div class="si-busy" id="siBusy"></div>
+    <div id="siFormWrap"></div>
+  </div><div class="mf">
+    <button class="btn ghost sm" id="siBatch" style="margin-right:auto">切换批量导入</button>
+    <button class="btn" id="mCancel">取消</button>
+    <button class="btn primary" id="siCommit" disabled>建档并打开档案</button>
+  </div>`);
+  $("#mCancel").onclick=hideModal;
+  $("#siBatch").onclick=()=>{hideModal();openImportModal();};
+  const dz=$("#siDrop"),fi=$("#siFile");
+  dz.onclick=()=>fi.click();
+  ["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("drag")}));
+  ["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("drag")}));
+  dz.addEventListener("drop",e=>{const f=(e.dataTransfer.files||[])[0];if(f)ingest(f);});
+  fi.onchange=()=>{const f=fi.files[0];fi.value="";if(f)ingest(f);};
+  $("#siParse").onclick=()=>{
+    const t=($("#siPaste").value||"").trim();
+    if(t.length<10){toast("内容太短，先粘贴简历全文");return;}
+    fillForm(t,"粘贴全文");
+  };
+  async function ingest(file){
+    const busy=$("#siBusy");busy.textContent="正在解析 "+esc(file.name)+" …";
+    try{
+      const t=await singleRead(file);
+      if(!t.trim())throw new Error("没有抽到文本");
+      fillForm(t,file.name);
+      busy.textContent="✓ 已解析 "+esc(file.name)+" · "+t.length+" 字";
+    }catch(err){busy.textContent="";toast("解析失败："+err.message);}
+  }
+  function fillForm(text,source){
+    const r=parseFields(text,source);
+    // 按职位/标签给岗位线打分（含技术同义词），取最高分，仍只是初筛建议
+    const LINE_WORDS={rl:"强化学习",sim2real:"强化学习",mpc:"规划控制",wbc:"规划控制",
+      mcu:"固件",stm32:"底盘",ros:"infra","推理部署":"infra","嵌入式linux":"linux","数据采集":"linux",
+      "力矩闭环":"固件",灵巧手:"固件",四足:"运控",双足:"运控",量产:"运控"};
+    let best=null,bs=0;
+    DB.lines.forEach(l=>{
+      const ln=l.name.toLowerCase();let s=0;
+      (r.tags||[]).forEach(t=>{
+        const k=String(t).toLowerCase();
+        if(ln.includes(k))s+=2;
+        const w=LINE_WORDS[k];if(w&&ln.includes(w))s+=2;
+      });
+      const ti=String(r.title||"").toLowerCase();
+      if(ti&&(ln.includes(ti)||ti.includes(ln)))s+=3;
+      if(s>bs){bs=s;best=l;}
+    });
+    r.lineGuess=best?best.id:"";
+    r.sourceGuess="单份导入";
+    singleState={text,source,review:r};
+    $("#siFormWrap").innerHTML=singleForm(r);
+    $("#siCommit").disabled=false;
+    $("#siPaste").value="";
+    toast("已预填，核对后建档");
+  }
+  $("#siCommit").onclick=()=>{
+    const g=id=>{const el=$("#"+id);return el?(el.value||"").trim():"";};
+    const name=g("s_name");
+    if(!name){toast("请填写姓名");if($("#s_name"))$("#s_name").focus();return;}
+    const company=g("s_company");
+    if(DB.candidates.some(c=>c.name===name&&c.company===company)){toast("已有同名同公司的候选人，请到看板确认");return;}
+    const tags=g("s_tags").split(/[,，、\s]+/).filter(Boolean);
+    const r=singleState.review||{};
+    const cand=normalizeCand({
+      id:uid(),name,title:g("s_title"),company,city:g("s_city")||"全国",
+      age:+g("s_age")||0,salary:+g("s_salary")||0,score:r.score||60,
+      stage:"longlist",line:g("s_line"),source:g("s_source")||"单份导入",
+      phone:g("s_phone"),email:g("s_email"),tags,
+      strengths:singleState.text.slice(0,1500),
+      timeline:[{date:today(),text:"单份简历建档"+(singleState.source?"（"+singleState.source+"）":"")}],
+      createdAt:today(),assetTier:"B"
+    });
+    DB.candidates.unshift(cand);
+    save();hideModal();filters={line:"",source:"",q:"",health:false};view="pipeline";render();openDrawer(cand.id);
+    toast("已建档「"+name+"」，继续补 360 档案");
+  };
+}
+
 /* ============================================================
    BINDINGS
    ============================================================ */
@@ -2503,6 +2937,18 @@ function bindView(){
       else { filters.q=word; } // tag/company/city 走搜索
       view="pipeline";render();toast("已筛选：「"+word+"」");
     });
+  }
+  if(view==="map"){
+    $$("[data-map-open]").forEach(b=>b.onclick=()=>{mapState.open=mapState.open===b.dataset.mapOpen?"":b.dataset.mapOpen;render();});
+    $$("[data-map-ref]").forEach(b=>b.onclick=()=>{mapState.refOpen=mapState.refOpen===b.dataset.mapRef?"":b.dataset.mapRef;render();});
+    $$("[data-map-cand]").forEach(b=>b.onclick=()=>openDrawer(b.dataset.mapCand));
+    $$("[data-map-company]").forEach(b=>b.onclick=()=>{filters={line:"",source:"",q:b.dataset.mapCompany,health:false};view="pipeline";render();toast("已筛选："+b.dataset.mapCompany);});
+    $$("[data-map-line]").forEach(b=>b.onclick=()=>{filters={line:b.dataset.mapLine,source:"",q:"",health:false};view="pipeline";render();});
+  }
+  if(view==="insights"){
+    $$("[data-ins-stage]").forEach(b=>b.onclick=()=>{filters={line:"",source:"",q:"",health:false};view="pipeline";render();});
+    $$("[data-ins-ch]").forEach(b=>b.onclick=()=>{view="channels";render();});
+    $$("[data-ins-health]").forEach(b=>b.onclick=()=>{filters={line:"",source:"",q:"",health:true};view="pipeline";render();});
   }
   if(view==="archive"){
     $$("[data-atab]").forEach(b=>b.onclick=()=>{archiveState.tab=b.dataset.atab;render()});
@@ -2629,7 +3075,7 @@ $("#nav").addEventListener("click",e=>{
 });
 $("#btnAddCand").onclick=addCandModal;
 $("#btnAddTodo").onclick=todoModal;
-$("#btnImport").onclick=openImportModal;
+$("#btnImport").onclick=openSingleImport;
 $("#drawerOverlay").onclick=closeDrawer;
 $("#modalOverlay").onclick=e=>{if(e.target.id==="modalOverlay")hideModal()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){hideModal();closeDrawer();closeThemeMenu()}});
@@ -2819,7 +3265,7 @@ function applySkinText(skin){
     :{"同步异常":"LINK ERROR","云端已同步":"SYNC ACTIVE","云端已连接":"LINK ESTABLISHED"};
     if(map[st.textContent])st.textContent=map[st.textContent];}
   const gs=document.querySelectorAll?document.querySelectorAll(".nav-group"):[];
-  const names=plain?["功能模块","分析视图","系统"]:["指挥 / COMMAND","情报 / INTEL","系统 / SYSTEM"];
+  const names=plain?["功能模块","信息视图","分析视图","系统"]:["指挥 / COMMAND","情报 / INTEL","分析 / ANALYSIS","系统 / SYSTEM"];
   for(let i=0;i<gs.length&&i<names.length;i++)gs[i].textContent=names[i];
 }
 function applyTheme(t){
